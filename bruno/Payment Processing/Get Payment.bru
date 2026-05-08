@@ -1,0 +1,29 @@
+meta {
+  name: Get Payment
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{paymentUrl}}/payments/{{paymentId}}
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{token}}
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("paymentId matches", function () {
+    expect(res.getBody().paymentId).to.equal(bru.getEnvVar("paymentId"));
+  });
+}
+
+docs {
+  Fetches the current state of a payment by its `paymentId`. Run `Create Payment` first to populate `{{paymentId}}`.
+}

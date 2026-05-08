@@ -1,0 +1,29 @@
+meta {
+  name: Validate Method
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{methodUrl}}/payment-methods/validate?method=CARD
+  body: none
+  auth: none
+}
+
+params:query {
+  method: CARD
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("valid true for known method", function () {
+    expect(res.getBody().valid).to.equal(true);
+  });
+}
+
+docs {
+  Validates a payment method against the supported list: `CARD`, `UPI`, `NET_BANKING`, `WALLET`. Case-insensitive.
+}

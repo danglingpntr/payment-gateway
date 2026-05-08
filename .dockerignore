@@ -1,0 +1,12 @@
+target/
+.idea/
+.git/
+.gitignore
+Doc/
+*.md
+*.pdf
+*.png
+*.drawio
+.DS_Store
+.mvn/
+scripts/

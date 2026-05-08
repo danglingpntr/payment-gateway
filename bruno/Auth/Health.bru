@@ -1,0 +1,21 @@
+meta {
+  name: Health
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{authUrl}}/auth/health
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("status UP", function () {
+    expect(res.getBody().status).to.equal("UP");
+  });
+}

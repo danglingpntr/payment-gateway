@@ -1,0 +1,45 @@
+meta {
+  name: Issue Token
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{authUrl}}/auth/token
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "merchantId": "{{merchantId}}",
+    "apiKey": "{{apiKey}}"
+  }
+}
+
+script:post-response {
+  if (res.getStatus() === 200 && res.getBody() && res.getBody().token) {
+    bru.setEnvVar("token", res.getBody().token);
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+
+  test("token is returned", function () {
+    expect(res.getBody().token).to.be.a("string");
+    expect(res.getBody().tokenType).to.equal("Bearer");
+  });
+}
+
+docs {
+  Authenticate a merchant and receive a bearer token. The token is cached in Redis with a TTL of `auth.token.expiry-minutes` (default 30 min).
+
+  Default credentials seeded by Flyway: `merchant_demo` / `secret_demo`.
+}

@@ -1,0 +1,65 @@
+meta {
+  name: Create Payment
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{paymentUrl}}/payments
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Idempotency-Key: {{idempotencyKey}}
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "merchantId": "{{merchantId}}",
+    "customerId": "cust-004",
+    "amount": 103.50,
+    "currency": "INR",
+    "paymentMethod": "CARD"
+  }
+}
+
+script:pre-request {
+  if (!bru.getEnvVar("idempotencyKey")) {
+    const key = "bruno-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+    bru.setEnvVar("idempotencyKey", key);
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if (res.getStatus() === 200 && body && body.paymentId) {
+    bru.setEnvVar("paymentId", body.paymentId);
+  }
+  // Clear the idempotency key so the next "Create Payment" run produces a new payment.
+  bru.setEnvVar("idempotencyKey", "");
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+  
+  test("paymentId returned", function () {
+    expect(res.getBody().paymentId).to.be.a("string");
+  });
+  
+  test("status is one of known values", function () {
+    expect(["INITIATED", "SUCCESS", "FAILED", "PENDING", "DUPLICATE"]).to.include(res.getBody().status);
+  });
+}
+
+docs {
+  Creates a payment. Requires a unique `Idempotency-Key` header per logical request.
+  
+  The pre-request script auto-generates a fresh key for each run (stored in `{{idempotencyKey}}`), and the post-response script captures the returned `paymentId` into `{{paymentId}}` for use by downstream requests.
+  
+  Re-sending the same key returns `status: DUPLICATE`.
+}

@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-method-service
+  namespace: payment-gateway
+  labels:
+    app: payment-method-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: payment-method-service
+  template:
+    metadata:
+      labels:
+        app: payment-method-service
+    spec:
+      containers:
+        - name: payment-method-service
+          image: payment-gateway/payment-method-service:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8083
+          env:
+            - name: SERVER_PORT
+              value: "8083"
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8083
+            initialDelaySeconds: 20
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8083
+            initialDelaySeconds: 40
+            periodSeconds: 20
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment-method-service
+  namespace: payment-gateway
+spec:
+  selector:
+    app: payment-method-service
+  ports:
+    - port: 8083
+      targetPort: 8083

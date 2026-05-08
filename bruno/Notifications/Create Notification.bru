@@ -1,0 +1,46 @@
+meta {
+  name: Create Notification
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{notificationUrl}}/notifications
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "paymentId": "{{paymentId}}",
+    "channel": "WEBHOOK",
+    "message": "Bruno test notification"
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if ((res.getStatus() === 200 || res.getStatus() === 201) && body && body.id) {
+    bru.setEnvVar("notificationId", body.id);
+  }
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("document persisted", function () {
+    expect(res.getBody().paymentId).to.equal(bru.getEnvVar("paymentId"));
+    expect(res.getBody().status).to.equal("PENDING");
+  });
+}
+
+docs {
+  Creates a notification document in MongoDB. Notifications are also created automatically by the notification-service when it consumes `payment-events` from Kafka.
+}

@@ -1,0 +1,110 @@
+<mxfile host="65bd71144e">
+    <diagram id="full-arch-1" name="Full Architecture">
+        <mxGraphModel dx="3822" dy="2773" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1400" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" value="Scalable Payment Gateway - Full Architecture (Services + Databases + Kafka Topics)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="270" y="-270" width="820" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="client" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Client App&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="-190" y="290" width="140" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="gateway" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;API Gateway&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="210" y="290" width="170" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="auth" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Auth Service&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="210" y="40" width="170" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="payment" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Payment Service&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="210" y="500" width="170" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="method" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Payment Method Service&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="-20" y="660" width="170" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="txn" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Transaction Service&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="200" y="765" width="190" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="notify" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Notification Service&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="1350" y="410" width="190" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="settlement" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Settlement Service&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=13;" parent="1" vertex="1">
+                    <mxGeometry x="935" y="140" width="190" height="60" as="geometry"/>
+                </mxCell>
+                <mxCell id="kafka" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Kafka Cluster&lt;/font&gt;" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=13;fontStyle=1;" parent="1" vertex="1">
+                    <mxGeometry x="940" y="380" width="180" height="120" as="geometry"/>
+                </mxCell>
+                <mxCell id="redis" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Redis (idempotency/cache/session)&lt;/font&gt;" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="410" y="265" width="250" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="authdb" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;PostgreSQL&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Auth DB&lt;/font&gt;&lt;/div&gt;" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="220" y="-170" width="150" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="paydb" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;PostgreSQL&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Payment DB&lt;/font&gt;&lt;/div&gt;" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="-200" y="495" width="150" height="70" as="geometry"/>
+                </mxCell>
+                <mxCell id="12" value="" style="edgeStyle=none;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.864;entryY=1.07;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="txndb" target="txn">
+                    <mxGeometry relative="1" as="geometry">
+                        <mxPoint x="340" y="830" as="targetPoint"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="txndb" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;PostgreSQL&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Transaction DB&lt;/font&gt;&lt;/div&gt;" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="280" y="920" width="170" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="notidb" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;MongoDB&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;Notification DB&lt;/font&gt;&lt;/div&gt;" style="shape=cylinder;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" parent="1" vertex="1">
+                    <mxGeometry x="1350" y="720" width="190" height="110" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev1" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;API Request&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="client" target="gateway" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev2" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;JWT/OAuth2&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="gateway" target="auth" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev3" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Route payments&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="gateway" target="payment" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev4" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Method validation&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;" parent="1" source="payment" target="method" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev5" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;State + ledger&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="payment" target="txn" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev6" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Publish events&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontColor=#9673a6;" parent="1" source="payment" target="kafka" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev7" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Publish txn events&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontColor=#9673a6;" parent="1" source="txn" target="kafka" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev8" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Consume notification-&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;events&lt;/font&gt;&lt;/div&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontColor=#9673a6;" parent="1" source="kafka" target="notify" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev9" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Consume settlement-events&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#9673a6;fontColor=#9673a6;" parent="1" source="kafka" target="settlement" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev10" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;read/write&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="auth" target="authdb" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev11" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;read/write&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="payment" target="paydb" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev12" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;read/write&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="txn" target="txndb" edge="1">
+                    <mxGeometry x="-0.2273" relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="250" y="960"/>
+                        </Array>
+                        <mxPoint y="1" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="ev13" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;read/write&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;" parent="1" source="notify" target="notidb" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev14" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;idempotency key&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;fontColor=#d79b00;" parent="1" source="payment" target="redis" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="ev15" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;token/session cache&lt;/font&gt;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#d79b00;fontColor=#d79b00;" parent="1" source="auth" target="redis" edge="1">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>

@@ -1,0 +1,31 @@
+headers {
+  Content-Type: application/json
+}
+
+docs {
+  # Payment Gateway Bruno Collection
+
+  Covers every HTTP endpoint exposed by the microservices:
+
+  - auth-service
+  - payment-processing-service
+  - payment-method-service
+  - transaction-management-service
+  - notification-service
+
+  ## Environments
+
+  - **Local Gateway** (recommended) — routes every request through the API gateway on port 8080.
+  - **Local Direct** — hits each service on its own port (8081-8085). Useful when the gateway is not running.
+
+  ## Suggested run order
+
+  1. `Auth / Issue Token` — captures `{{token}}` into the environment.
+  2. `Payment Processing / Create Payment` — captures `{{paymentId}}` and generates a fresh `{{idempotencyKey}}`.
+  3. `Payment Processing / Get Payment`
+  4. `Transactions / Create Transaction` — captures `{{transactionId}}`.
+  5. `Transactions / Get Transaction By Id` / `Get Latest Transaction By Payment`.
+  6. `Notifications / Create Notification` / `Get Latest By Payment`.
+
+  Default merchant credentials (`merchant_demo` / `secret_demo`) are seeded by Flyway into `merchant_credentials`.
+}

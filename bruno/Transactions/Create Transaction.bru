@@ -1,0 +1,48 @@
+meta {
+  name: Create Transaction
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{transactionUrl}}/transactions
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+}
+
+body:json {
+  {
+    "paymentId": "{{paymentId}}",
+    "status": "SUCCESS",
+    "amount": 100.50,
+    "currency": "INR"
+  }
+}
+
+script:post-response {
+  const body = res.getBody();
+  if ((res.getStatus() === 200 || res.getStatus() === 201) && body && body.transactionId) {
+    bru.setEnvVar("transactionId", body.transactionId);
+  }
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+
+  test("transactionId returned", function () {
+    expect(res.getBody().transactionId).to.be.a("string");
+  });
+}
+
+docs {
+  Persists a transaction row referencing an existing `paymentId`. The transaction-management-service also auto-creates rows when it consumes `payment-events` from Kafka, so this endpoint is primarily for manual / backfill use.
+
+  Status must be one of `INITIATED`, `SUCCESS`, `FAILED`, `PENDING`, `DUPLICATE`.
+}

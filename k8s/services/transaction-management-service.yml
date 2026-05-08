@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: transaction-management-service
+  namespace: payment-gateway
+  labels:
+    app: transaction-management-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: transaction-management-service
+  template:
+    metadata:
+      labels:
+        app: transaction-management-service
+    spec:
+      containers:
+        - name: transaction-management-service
+          image: payment-gateway/transaction-management-service:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8084
+          env:
+            - name: DB_HOST
+              value: transaction-db
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              value: transaction_db
+            - name: DB_USER
+              value: transaction_user
+            - name: DB_PASSWORD
+              value: transaction_password
+            - name: KAFKA_BOOTSTRAP
+              value: kafka-broker:9092
+            - name: KAFKA_CONSUMER_ENABLED
+              value: "true"
+            - name: SERVER_PORT
+              value: "8084"
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8084
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8084
+            initialDelaySeconds: 60
+            periodSeconds: 20
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: transaction-management-service
+  namespace: payment-gateway
+spec:
+  selector:
+    app: transaction-management-service
+  ports:
+    - port: 8084
+      targetPort: 8084
