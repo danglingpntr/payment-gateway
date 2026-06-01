@@ -6,7 +6,7 @@ metadata:
   labels:
     app: transaction-management-service
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: transaction-management-service
@@ -17,8 +17,8 @@ spec:
     spec:
       containers:
         - name: transaction-management-service
-          image: payment-gateway/transaction-management-service:latest
-          imagePullPolicy: IfNotPresent
+          image: 868899309371.dkr.ecr.ap-south-1.amazonaws.com/transaction-management-service:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8084
           env:
@@ -53,10 +53,10 @@ spec:
           resources:
             requests:
               memory: "256Mi"
-              cpu: "250m"
+              cpu: "100m"
             limits:
               memory: "512Mi"
-              cpu: "500m"
+              cpu: "300m"
 ---
 apiVersion: v1
 kind: Service

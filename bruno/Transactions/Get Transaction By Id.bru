@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{transactionUrl}}/transactions/{{transactionId}}
+  url: {{transactionUrl}}/transactions/2bba6f0c-5484-4be5-814c-14ee9b675cb8
   body: none
   auth: none
 }
@@ -18,7 +18,7 @@ tests {
   test("status is 200", function () {
     expect(res.getStatus()).to.equal(200);
   });
-
+  
   test("transactionId matches", function () {
     expect(res.getBody().transactionId).to.equal(bru.getEnvVar("transactionId"));
   });

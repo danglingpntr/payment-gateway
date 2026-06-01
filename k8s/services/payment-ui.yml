@@ -57,8 +57,8 @@ spec:
     spec:
       containers:
         - name: payment-ui
-          image: payment-gateway/payment-ui:latest
-          imagePullPolicy: IfNotPresent
+          image: 868899309371.dkr.ecr.ap-south-1.amazonaws.com/payment-ui:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 80
           volumeMounts:
@@ -94,10 +94,9 @@ metadata:
   name: payment-ui
   namespace: payment-gateway
 spec:
-  type: NodePort
+  type: LoadBalancer
   selector:
     app: payment-ui
   ports:
     - port: 80
       targetPort: 80
-      nodePort: 30088

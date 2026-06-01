@@ -4,6 +4,7 @@ metadata:
   name: auth-db-pvc
   namespace: payment-gateway
 spec:
+  storageClassName: gp2
   accessModes:
     - ReadWriteOnce
   resources:
@@ -38,6 +39,8 @@ spec:
               value: auth_user
             - name: POSTGRES_PASSWORD
               value: auth_password
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
           volumeMounts:
             - name: auth-db-storage
               mountPath: /var/lib/postgresql/data
@@ -54,10 +57,10 @@ spec:
           resources:
             requests:
               memory: "256Mi"
-              cpu: "250m"
+              cpu: "100m"
             limits:
               memory: "512Mi"
-              cpu: "500m"
+              cpu: "300m"
       volumes:
         - name: auth-db-storage
           persistentVolumeClaim:

@@ -5,7 +5,7 @@ meta {
 }
 
 get {
-  url: {{transactionUrl}}/transactions/payment/{{paymentId}}
+  url: {{transactionUrl}}/transactions/payment/82647bdf-2186-4fef-b2e9-c9bb23b63771
   body: none
   auth: none
 }
@@ -18,7 +18,7 @@ tests {
   test("status is 200", function () {
     expect(res.getStatus()).to.equal(200);
   });
-
+  
   test("paymentId matches", function () {
     expect(res.getBody().paymentId).to.equal(bru.getEnvVar("paymentId"));
   });

@@ -17,7 +17,7 @@ headers {
 
 body:json {
   {
-    "paymentId": "{{paymentId}}",
+    "paymentId": "82647bdf-2186-4fef-b2e9-c9bb23b63771",
     "status": "SUCCESS",
     "amount": 100.50,
     "currency": "INR"
@@ -35,7 +35,7 @@ tests {
   test("status is 201", function () {
     expect(res.getStatus()).to.equal(201);
   });
-
+  
   test("transactionId returned", function () {
     expect(res.getBody().transactionId).to.be.a("string");
   });
@@ -43,6 +43,6 @@ tests {
 
 docs {
   Persists a transaction row referencing an existing `paymentId`. The transaction-management-service also auto-creates rows when it consumes `payment-events` from Kafka, so this endpoint is primarily for manual / backfill use.
-
+  
   Status must be one of `INITIATED`, `SUCCESS`, `FAILED`, `PENDING`, `DUPLICATE`.
 }

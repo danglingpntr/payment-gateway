@@ -7,6 +7,7 @@ A [Bruno](https://www.usebruno.com/) collection for every HTTP endpoint exposed 
 1. Install Bruno (`brew install bruno` on macOS, or download from the site).
 2. In Bruno: **Collection → Open Collection…** and pick the `bruno/` folder in this repo.
 3. Pick an environment (top-right selector):
+   - **EKS Gateway** — everything goes through the public EKS API Gateway URL (`http://a0d6e175d44bf496696e8d954b1dea6c-855411814.ap-south-1.elb.amazonaws.com:8080`).
    - **Local Gateway** — everything goes through `http://localhost:8080` (the `api-gateway-service`). Recommended.
    - **Local Direct** — each service is hit on its own port (`8081` auth, `8082` payments, `8083` methods, `8084` transactions, `8085` notifications). Useful when the gateway is down.
 

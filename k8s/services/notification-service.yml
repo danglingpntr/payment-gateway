@@ -6,7 +6,7 @@ metadata:
   labels:
     app: notification-service
 spec:
-  replicas: 2
+  replicas: 1
   selector:
     matchLabels:
       app: notification-service
@@ -17,8 +17,8 @@ spec:
     spec:
       containers:
         - name: notification-service
-          image: payment-gateway/notification-service:latest
-          imagePullPolicy: IfNotPresent
+          image: 868899309371.dkr.ecr.ap-south-1.amazonaws.com/notification-service:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8085
           env:
@@ -45,10 +45,10 @@ spec:
           resources:
             requests:
               memory: "256Mi"
-              cpu: "250m"
+              cpu: "100m"
             limits:
               memory: "512Mi"
-              cpu: "500m"
+              cpu: "300m"
 ---
 apiVersion: v1
 kind: Service

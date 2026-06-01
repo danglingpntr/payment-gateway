@@ -17,8 +17,8 @@ spec:
     spec:
       containers:
         - name: settlement-service
-          image: payment-gateway/settlement-service:latest
-          imagePullPolicy: Never
+          image: 868899309371.dkr.ecr.ap-south-1.amazonaws.com/settlement-service:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 8086
           env:
@@ -48,10 +48,10 @@ spec:
           resources:
             requests:
               memory: "256Mi"
-              cpu: "250m"
+              cpu: "100m"
             limits:
               memory: "512Mi"
-              cpu: "500m"
+              cpu: "300m"
 ---
 apiVersion: v1
 kind: Service
